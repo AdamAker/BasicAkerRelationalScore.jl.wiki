@@ -1,5 +1,21 @@
-# BasicAkerRelationalScore
-This is a dimensionality reduction algorithm which has the goal of maintaining interpretability i.e we eliminate variables directly from potential models that don't seem to add any predictive power. This is accomplished by the use of decision trees to approximate a function between two variables. This is a modified version of the [*Predictive Power Score*](#1) inspired by Florian Wetschoreck's article 
+# Basic Aker Relational Score (BARS)
+BARS is a dimensionality reduction algorithm which has the goal of maintaining interpretability i.e we eliminate variables directly from potential models that don't seem to add any predictive power. This is accomplished by the use of decision trees to approximate a function between two variables. This is a modified version of the [*Predictive Power Score*](#1) inspired by Florian Wetschoreck's article. Typically dimensionality reduction is done by 
+
+1. Creating a predictive model using all input/output variables
+2. For each input, remove it from the collection of inputs and build another predictive model
+3. Compare the accuracy of the two models
+4. The variable which has the largest change in accuracy is ranked as the most important predictor, the variable which has the next largest change is ranked as the second, etc...
+
+However, this ranking is dependent upon the constructed model which is fine, but you might need to experiment with different model types as well as their many hyperparameters in order make a good judgement call for which variables to omit from your model. A different approach is to 
+
+1. Create a smart predictive model (a decision tree) between a single input and a single output.
+2. Create another (naive) predictive model between the same variables as in step one. Basically, this model will always predict the median of the output independent of the input.
+3. Compare the accuracy of the two models.
+4. For a given input, iterate steps 1-4 for all of the outputs.
+5. Now you can score how well an input does in terms of predicting all of the outputs.
+6. Iterate steps 1-5 for all the inputs.
+
+At this point you'll have a relative metric for deciding which variables to include and which to omit.
 
 ## The Problem
 We'll start with a set of observations which can be further split into a set of features $F$ (**things we want to use to predict**) and targets $T$ (**things we want to predict**). The elements $x\in F$ and $y\in T$ are time-series of some measurable quantity. The main goal will be to minimize the set of features and targets we want to use to build models based on how well a feature does at predicting all the targets. How can we choose a good minimal set of observables to build models with? If we can potentially identify that there is a function between $x$ and $y$, then we can say that $x$ has predictive power with respect to $y$. So, how can identify if a function potentially exists between $x$ and $y$? which basically means we can build 
