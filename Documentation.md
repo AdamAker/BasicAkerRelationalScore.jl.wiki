@@ -117,11 +117,168 @@ As a reminder here is a table describing what dataDict contains
 
 The next data structure that we want to make involves the quantities associated with both the smart and naive models.
 
-1. First, this function takes a **`dataDict`** as its argument which we've already talked about. 
+1. First, this function takes a **`dataDict`** as its argument. Depending on whether or not the data is split into training and testing data, the tree model will be formed diff.
+
+` if haskey(dataDict, :trainfeatures) `
+
+is only true when the data is split which executes the following code:
+
+```
+ trainFeatures = table(reshape(dataDict[:trainfeatures], length(dataDict[:trainfeatures]),1))
+ features = table(reshape(dataDict[:features], length(dataDict[:features]),1))
+ trainTargets = dataDict[:traintargets]
+ targets = dataDict[:targets]
+```
+
+which just loads the data from `dataDict` into the variables.
+
+2. Next, we want to setup the tree model that we'll use as our smart model
+
+```
+
+Tree = @MLJ.load DecisionTreeRegressor pkg=DecisionTree verbosity=0;
+tree = Tree()
+
+r1 = range(tree, :merge_purity_threshold, lower=0.001, upper=1.0, scale=:log);
+self_tuning_tree = TunedModel(model=tree,
+			      tuning=Grid(resolution=10),
+			      range=r1,
+			      measure=mae);
+
+```
+This sets the tree up to not use cross validation.
+
+3. Next up is to train the tree model which the following code does
+
+```
+mach = machine(self_tuning_tree, trainFeatures, trainTargets);
+
+MLJ.fit!(mach, verbosity=2)
+
+```
+the tree setup is stored into a machine called `mach` and then we fit the tree model to the training data using `MLJ.fit!(mach,verbosity=2)`
+
+4. Next, apply the tree model to the feature data to predict what the target data should be. This is the **smart model** and it gives the `smartPredictions`. So if all goes well, it will do better than our naive model
+
+```
+smartPredictions = MLJ.predict(mach,features)
+```
+
+5. Next, search for the decision tree splits: this is to be able to make a nice plot showing how well the tree model did.
+
+```
+splits = []
+searchFields(splits,:featval,fitted_params(mach)[2].tree.node)
+```
+`searchFields` is a recursive search function which looks the key `:fieldval` in the struct `fitted_params(mach)[2].tree.node`. `:fieldval` is a key where a split is stored. 
+
+6. Now, make the naive predictions which just predicts the median of the target data independent of the feature data.
+
+```
+naivePredictions = []
+for i∈1:length(dataDict[:targets])
+    push!(naivePredictions, dataDict[:mediantarget])
+end
+```
+
+7. Now, calculate the mean absolute error of both the smart and naive models
+
+```
+naiveMAE = calcMAE(dataDict[:targets],naivePredictions)
+
+smartMAE = calcMAE(dataDict[:targets],smartPredictions)
+```
+8. Then calculate the $R^2$ value for the tree model
+
+```
+SS_Res = sum((targets-smartPredictions).^2)
+SS_Tot = sum((targets.-mean(targets)).^2)
+R² = 1-SS_Res/SS_Tot
+
+```
+
+9. Finally, we can form and output `BARSDict`
+
+```
+BARSDict = Dict(:R² => R²,
+                :smartMAE => smartMAE,
+                :naiveMAE => naiveMAE,
+                :naivepredictions => naivePredictions,
+                :smartpredictions => smartPredictions,
+                :treesplits => splits,
+                :data => dataDict)
+```
+|    Key Name       |                          Description                      |
+|-------------------|-----------------------------------------------------------|
+| :smartMAE         | mean absolute error of the smart (tree) model             |
+| :naiveMAE         | mean absolute error of the naive model                    |
+| :naivepredictions | an array only containing the median of the targets        |   
+| :smartpredictions | an array containing the values predicted by the tree model|
+| :treesplits       | array containing the values where the tree splits are     |
+| :dataDict         | dictionary containing all the info of `dataDict`          |
+
+If ` if haskey(dataDict, :trainfeatures) ` is false, then the only change is in steps 2 and 3
+
+2. Next, we want to setup the tree model that we'll use as our smart model
+
+```
+
+Tree = @MLJ.load DecisionTreeRegressor pkg=DecisionTree verbosity=0;
+tree = Tree()
+
+r1 = range(tree, :merge_purity_threshold, lower=0.001, upper=1.0, scale=:log);
+self_tuning_tree = TunedModel(model=tree,
+                              resampling=CV(nfolds=6,rng=Random.GLOBAL_RNG,shuffle=true),
+			      tuning=Grid(resolution=10),
+			      range=r1,
+			      measure=mae);
+
+```
+**Note:** the difference in the code is that `TunedModel`'s second argument is now `resampling=CV(nfolds=6,rng=Random.GLOBAL_RNG,shuffle=true)` this performs the cross validation so there is no need to explicitly do a test train split.
+
+3. Next up is to train the tree model which the following code does
+
+```
+mach = machine(self_tuning_tree, features, targets);
+
+MLJ.fit!(mach, verbosity=2)
+
+```
+the tree setup is stored into a machine called `mach` and then we fit the tree model to the training data using `MLJ.fit!(mach,verbosity=2)`
+
+**Note:** the difference in the code is that the machine now takes `features` and `targets` instead of a training set of each.
 
 ## calcSelfBARS(selfBARSDict)
 
+Now its time to calculate the BARS of a feature with itself which by definition should be 1.
+
+1. First, calculate $r_0$ which is the shift of the Gaussian
+
+```
+smartMAE = selfBARSDict[:smartMAE]
+naiveMAE = selfBARSDict[:naiveMAE]
+
+r₀ = naiveMAE/smartMAE
+```
+2. Finally, if the smart model does worse than the naive model (i.e `smartMAE>naiveMAE`), then the BARS is undefined. This makes sense because if for some reason the decision can't identify the identity function reasonable well, then it probably doesn't have a chance at identifying more complicated functions. Now, if the smart model does do better than the naive model (i.e `smartMAE<=naiveMAE`), then BARS is defined to be 1. This normalizes the score so that the best possible chance to identify a function is in the case that the function is the identity. BARS is then stored in `selfBARSDict` with the key `:selfBARS` and output.
+
+```
+selfBARSDict[:r₀] = r₀
+if smartMAE>naiveMAE
+   BARS = NaN
+else
+   BARS = 1.0
+end
+
+selfBARSDict[:selfBARS] = BARS
+
+```
+
 ## calcBARS(BARSDict, selfBARSDict, acceptance)
+
+Most of the code here is the same as `calcSelfBARS()`, but there are some differences
+
+
 
 ## plotTREE(BARSDict)
 
