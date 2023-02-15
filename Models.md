@@ -89,24 +89,30 @@ $$-r\sin(\omega_0t_f)=v_{0y}t_f-\frac{1}{2}gt_f^2$$
 
 Lastly, we can elimnate $v_{0y}$ from the equation by use of $v_{0y}=r\omega_0$ (another equation) to get
 
-$$-r\sin(\omega_0t_f)=r\omega_0t_f-\frac{1}{2}gt_f^2$$
+$$0=r\omega_0t_f-\frac{1}{2}gt_f^2+r\sin(\omega_0t_f)$$
 
 We can numerically solve this non-linear equation to get the $t_f$ and thus $\theta(t_f)$ which for some choices of $\omega_0$ will give us a $\theta$ between $0$ and $\pi$. We can't really choose $g$ since it is given to us by nature.
 
-For simplicity, we'll say the following:
+Finally, let's define the following function $c:[0,2\pi)\rightarrow\lbrace \text{H},\text{T}\rbrace$ by the following:
 
 1. If $0\leq \theta(t_f)< \frac{\pi}{2}$, then the coin lands in its original orientation $\theta(t>t_f)=0$ (Heads).
 2. If $\frac{\pi}{2}<\theta(t_f)\leq\pi$, then the coin lands in the opposite orientation $\theta(t>t_f)=\pi$ (Tails).
 3. If $\pi<\theta(t_f)<\frac{3\pi}{2}$, then the coin lands in the opposite orientation $\theta(t>t_f)=\pi$ (Tails).
 4. If $\frac{3\pi}{2}< \theta(t_f)< 2\pi$, then the coin lands in its original orientation $\theta(t>t_f)=0$ (Heads).
 
-This assumption is basically saying that if the coin lands at an angle, gravity will apply a torque at the center of mass to pull the coin down to either one of our allowed values of $\theta$ so that $\bar{y}(t>t_f)=0$. 
+This is basically saying that if the coin lands at an angle, gravity will apply a torque at the center of mass to pull the coin down to either one of our allowed values of $\theta$ so that $\bar{y}(t>t_f)=0$. 
 
 So, it is possible to predict which side a coin will land on given some observables under certain ideal conditions.
 
-**A Note about parameters in this case**: it doesn't appear that there are any parameters and that is because we are using the model to make predictions rather than fitting a model to data. Models like the above were derived based upon a series of assumptions and using mathematical logic so the parameters were fit by that process. Often when dealing with constructing models, we don't have this luxury of constructing direct connections.
+**A Note about parameters in this case**: it doesn't appear that there are any parameters and that is because we are using the model to make predictions rather than fitting a model to data. Though we can think of $\omega_0$ as a parameter since experimentally we can adjust this quantity. Models like the on discussed above were derived based upon a series of assumptions and using mathematical logic. These kinds of models are called *ab initio* models or from *first principles* referring to how they are constructed. Often when constructing models, we don't have the luxury to construct them like this.
 
-Of course, just because we can do something in principle, doesn't mean it won't be complicated. In this situation constructing a deterministic model to predict the final orientation of the coin was complicated. Furthermore, this was an idealized experiment. What if we didn't have access to fancy equipment that we did in the example above?
+So, what are the pieces of the model we constructed?
+
+|         Observables: $D_i\rightarrow C_i$          |                        Functions                      |      Parameters    |
+|----------------------------------------------------|-------------------------------------------------------|--------------------|
+|               $(r,g,t_f)\rightarrow 0$             | $0=r\omega_0t_f-\frac{1}{2}gt_f^2+r\sin(\omega_0t_f)$ |       $\omega_0$   |
+|               $t_f\rightarrow\theta$               |               $\theta=\omega_0t_f$                    |       $\omega_0$   |
+| $\theta\rightarrow\lbrace\text{H},\text{T}\rbrace$ |                   $c(\theta)$                         |                    |
 
 ### An Example Continued: A Regular Coin Toss
 
