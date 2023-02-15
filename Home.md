@@ -34,7 +34,7 @@ $$r=\frac{\text{MAE}_{\text{smart}}}{\text{MAE}_{\text{naive}}}$$
 
 as the smart model does better, this ratio becomes smaller and as the smart model starts doing as good or worse than the naive model, this ratio becomes larger. Up to this point, this is pretty much just the predictive power score. If our smart model is doing better than the naive model, then we have at least established that constructing a function between $x$ and $y$ is useful which means that we should include it in whatever models that we wish to build.
 
-## Making the BARS 
+### Making the BARS 
 
 There are a number of features that would be nice to have to make the process for judging how well a variable does at predicting another
 
@@ -54,11 +54,15 @@ will become $1$. Finally, it'd be nice to be able to make it harder or easier fo
 
 $$\text{BARS}(r,r_0;\alpha)=\text{exp}\Big({-\frac{(r-r_0)^2}{\alpha^2}}\Big)$$
 
-## What is BARS actually telling us
+## Why does BARS solve the problem?
 
-Since the naive model is simply predicting the [*median*](#4) of a target, then it is inherently a probabilistic model; furthermore, its the easiest one to construct since we don't need to construct a pdf or a random variable in order find the median. Now the smart model uses a universal approximator to build a function between a feature and a target. Basically, we're building a deterministic model between the feature and the target.
+Probabilistic models are the default when it isn't clear how to proceed with model construction, but in quantitative science deterministic models are preferred when building explanations of how the world works. Since the naive model is simply predicting the [*median*](#4) of a target, then it is inherently a probabilistic model; furthermore, it's the easiest one to construct since we don't need to construct a pdf or even a random variable in order find the median. 
 
-Because we comparing how well the smart model does relative to the naive model, then what BARS is measuring is how viable is it to construct a deterministic model using this feature and target. Probalistic models are the default when it isn't clear how to proceed with model construction, but in quantitative science deterministic models are preferred when building explanations of how the world works. So, it makes sense to use an algorithm like BARS in order to find a set of observables to use to construct a deterministic models in the absence of a clear logic chain from first principles to potential models.
+Now the smart model uses a universal approximator to build a function between a feature and a target. Basically, we're building a deterministic model between the feature and the target. 
+
+BARS compares how well the deterministic model does compared to simple probabilistic model; thus, BARS is a measure how viable it is to construct a deterministic model using a particular feature-target pair. So, the feature which has the greatest predictability is the one that has the highest BARS scores across the greatest number of targets
+
+# Power Basic Aker Relational Score (PBARS)
 
 ## References
 <a id="1">[1]</a> 
