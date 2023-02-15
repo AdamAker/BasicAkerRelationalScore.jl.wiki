@@ -143,11 +143,3 @@ The linear model presented above is an example of a deterministic model i.e give
 ## Probabilistic Models
 
 The goal of constructing a probabilistic model is different from constructing a deterministic one: we often do this when constructing a deterministic model isn't feasible or just too much effort.
-
-
-## Motivation for the BARS
-
-# References
-
-[1] Article on the median, https://www.wikiwand.com/en/Median
-
