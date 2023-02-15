@@ -54,7 +54,11 @@ will become $1$. Finally, it'd be nice to be able to make it harder or easier fo
 
 $$\text{BARS}(r,r_0;\alpha)=e^{-\frac{(r-r_0)^2}{\alpha^2}}$$
 
+## What is BARS actually telling us
 
+Since the naive model is simply predicting the median of a target, then it is inherently a probabilistic model; furthermore, its the easiest one to construct since we don't need to construct a pdf or a random variable in order find the median. Now the smart model uses a universal approximator to build a function between a feature and a target. Basically, we're building a deterministic model between the feature and the target.
+
+Because we comparing how well the smart model does relative to the naive model, then what BARS is measuring is how viable is it to construct a deterministic model using this feature and target. Probalistic models are the default when it isn't clear how to proceed with model construction, but in quantitative science deterministic models are preferred when building explanations of how the world works. So, it makes sense to use an algorithm like BARS in order to find a set of observables to use to construct a deterministic models in the absence of a clear logic chain from first principles to potential models.
 
 ## References
 <a id="1">[1]</a> 
