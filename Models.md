@@ -22,7 +22,7 @@ Suppose we performed a coin toss in a vacuum chamber using a machine which can f
 
 **Note: don't worry if you don't follow the math/physics in this example, the takeaway is that building a deterministic model from first principles is possible in the case of tossing a coin.**
 
-We can use the Newtonian Mechanical model to find the final orientation of the coin. 
+We can use the kinematic model to find the final orientation of the coin. 
 
 1. Since there is a uniform acceleration due to gravity $g$ acting on the center of mass, then we know the acceleration $a_{\bar{y}}$ of the 
    center of mass is given by:
@@ -73,7 +73,7 @@ Now, let's see if we can use these connections of the model to predict the final
 
 At the time of impact of the edge of the coin with the ground $t_f$, $y(t_f)=0$ so that using the 3rd connection (equation)
 
-$$0=\bar{y}(t_f)+r\sin(\omega t)$$ 
+$$0=\bar{y}(t_f)+r\sin(\omega t_f)$$ 
 
 or equivalently
 
@@ -93,9 +93,18 @@ $$-r\sin(\omega_0t_f)=r\omega_0t_f-\frac{1}{2}gt_f^2$$
 
 We can numerically solve this non-linear equation to get the $t_f$ and thus $\theta(t_f)$ which for some choices of $\omega_0$ will give us a $\theta$ between $0$ and $\pi$. We can't really choose $g$ since it is given to us by nature.
 
-For simplicity, we'll say that if $0\leq \theta(t_f)\leq \frac{\pi}{2}$, then the coin lands in its original orientation ($\theta(t>t_f)=0$ let's call this heads or H). If $\frac{\pi}{2}<\theta(t_f)\leq\pi$, then the coin lands in the opposite orientation ($\theta(t>t_f)=\pi$ called tails or T). This assumption is basically saying that if the coin lands at an angle, gravity will apply a torque at the center of mass to pull the coin down to either one of our allowed values of $\theta$ so that $\bar{y}(t>t_f)=0$. 
+For simplicity, we'll say the following:
 
-So, it is possible to describe a coin deterministically under certain ideal conditions.
+1. If $0\leq \theta(t_f)< \frac{\pi}{2}$, then the coin lands in its original orientation $\theta(t>t_f)=0$ (Heads).
+2. If $\frac{\pi}{2}<\theta(t_f)\leq\pi$, then the coin lands in the opposite orientation $\theta(t>t_f)=\pi$ (Tails).
+3. If $\pi<\theta(t_f)<\frac{3\pi}{2}$, then the coin lands in the opposite orientation $\theta(t>t_f)=\pi$ (Tails).
+4. If $\frac{3\pi}{2}< \theta(t_f)< 2\pi$, then the coin lands in its original orientation $\theta(t>t_f)=0$ (Heads).
+
+This assumption is basically saying that if the coin lands at an angle, gravity will apply a torque at the center of mass to pull the coin down to either one of our allowed values of $\theta$ so that $\bar{y}(t>t_f)=0$. 
+
+So, it is possible to predict which side a coin will land on given some observables under certain ideal conditions.
+
+**A Note about parameters in this case**: it doesn't appear that there are any parameters and that is because we are using the model to make predictions rather than fitting a model to data. Models like the above were derived based upon a series of assumptions and using mathematical logic so the parameters were fit by that process. Often when dealing with constructing models, we don't have this luxury of constructing direct connections.
 
 Of course, just because we can do something in principle, doesn't mean it won't be complicated. In this situation constructing a deterministic model to predict the final orientation of the coin was complicated. Furthermore, this was an idealized experiment. What if we didn't have access to fancy equipment that we did in the example above?
 
