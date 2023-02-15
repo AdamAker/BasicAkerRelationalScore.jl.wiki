@@ -64,7 +64,7 @@ BARS compares how well the deterministic model does compared to simple probabili
 
 # Power Basic Aker Relational Score (PBARS)
 
-## References
+# References
 <a id="1">[1]</a> 
 Wetschoreck, Florian. (Apr 23, 2020). 
 *RIP correlation. Introducing the Predictive Power Score.*
