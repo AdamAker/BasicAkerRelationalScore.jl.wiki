@@ -48,11 +48,11 @@ $$r_0=\frac{\text{MAE}_{\text{self}}}{\text{MAE}_{\text{naive}}}$$
 
 from $r$ so that the score will be $1$. This makes sense because when we compare a variable to itself $r=r_0$ which means
 
-$$e^{-(r-r_0)^2}$$
+$$\text{exp}({-(r-r_0)^2})$$
 
 will become $1$. Finally, it'd be nice to be able to make it harder or easier for a feature-target pair to have a high BARS. This might be useful in case you'd like to see which variables tend to stick. This would make you feel more confident that there is a function between the feature-target pair. So we'll define the acceptence $\alpha$ as the hyperparameter which dictates how easy or difficult it is to get a high BARS. So, our final BARS is...
 
-$$\text{BARS}(r,r_0;\alpha)=e^{-\frac{(r-r_0)^2}{\alpha^2}}$$
+$$\text{BARS}(r,r_0;\alpha)=\text{exp}\Big({-\frac{(r-r_0)^2}{\alpha^2}}\Big)$$
 
 ## What is BARS actually telling us
 
