@@ -95,6 +95,13 @@ We can numerically solve this non-linear equation to get the $t_f$ and thus $\th
 
 Finally, let's define the following function $c:[0,2\pi)\rightarrow\lbrace \text{H},\text{T}\rbrace$ by the following:
 
+$$c(\theta):=\begin{cases}
+\text{H} \text{ if } \theta\in\Big(0,\frac{\pi}{2}\Big)\cup\Big(\frac{3\pi}{2},2\pi\Big)\\
+\text{T} \text{ if } \theta\in\Big(\frac{\pi}{2},\frac{3\pi}{2}\Big)
+\end{cases}$$
+
+or in words
+
 1. If $0\leq \theta(t_f)< \frac{\pi}{2}$, then the coin lands in its original orientation $\theta(t>t_f)=0$ (Heads).
 2. If $\frac{\pi}{2}<\theta(t_f)\leq\pi$, then the coin lands in the opposite orientation $\theta(t>t_f)=\pi$ (Tails).
 3. If $\pi<\theta(t_f)<\frac{3\pi}{2}$, then the coin lands in the opposite orientation $\theta(t>t_f)=\pi$ (Tails).
@@ -124,7 +131,10 @@ $$\Omega = \lbrace \text{H},\text{T} \rbrace$$
 
 The next step is to define a random variable $X:\Omega\rightarrow\mathbb{R}$ which will map each outcome to a real number 
 
-$$X(\omega):= 0 \text{ if } \omega=\text{H} \text{ or } X(\omega):=1 \text{ if } \omega=\text{T} $$
+$$X(\omega):=\begin{cases}
+0 \text{ if } \omega=\text{H} \\
+1 \text{ if } \omega=\text{T}
+\end{cases}$$
 
 The actual number assigned to a given outcome isn't very important, but the construction of the probability of an event occurring is. For instance if we assume the coin is fair, then we know
 
