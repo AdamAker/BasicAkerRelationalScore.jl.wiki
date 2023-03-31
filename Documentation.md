@@ -54,7 +54,7 @@ dataDict = Dict(:targets => targets,
                 :testtargets => testTargets)
 ```
 
-As a reminder here is a table describing what **dataDict** contains
+As a reminder here is a table describing what **`dataDict`** contains
 
 |    Key Name   |                          Description                          |
 |---------------|---------------------------------------------------------------|
@@ -208,7 +208,7 @@ BARSDict = Dict(:R² => R²,
                 :treesplits => splits,
                 :data => dataDict)
 ```
-So, here's **BARSDict** 
+So, here's **`BARSDict`** 
 
 |    Key Name       |                          Description                      |
 |-------------------|-----------------------------------------------------------|
@@ -276,7 +276,7 @@ selfBARSDict[:selfBARS] = BARS
 
 ```
 
-Here's selfBARSDict
+Here's **`selfBARSDict`**
 
 |    Key Name       |                          Description                      |
 |-------------------|-----------------------------------------------------------|
@@ -327,7 +327,7 @@ function calcBARS(BARSDict,selfBARSDict, acceptance)
     return BARSDict
 end
 ```
-Now this is the altered **BARSDict** with a few new keys...
+Now this is the altered **`BARSDict`** with a few new keys...
 
 |    Key Name       |                          Description                      |
 |-------------------|-----------------------------------------------------------|
@@ -344,10 +344,46 @@ Now this is the altered **BARSDict** with a few new keys...
 
 ## plotTREE(BARSDict)
 
-## rawBARS(dataFrame, acceptance)
+This produces the plot that you can use to judge how well a particular decision tree fit a feature-target pair.
+
+## selfBars(BARSDict,acceptance)
+
+This is a function which gives will give a selfBARSDict for a given feature. This should be run before the `bars` function listed immediately after this function. The main purpose of this function is to wrap up all of the tasks associated with making a selfBARSDict into a single function.
+
+```
+function selfBars(dataFrame,acceptance)
+
+    selfDataFrame = DataFrame()
+
+    selfDataFrame[:,propertynames(dataFrame)[1]] = dataFrame[:,propertynames(dataFrame)[1]]
+
+    selfdataDict = makeDataDict(selfDataFrame)
+
+    selfBARSDict = makeBARSDict(selfdataDict)
+
+    selfBARSDict = calcSelfBARS(selfBARSDict)
+
+    return selfBARSDict
+
+end
+```
 
 ## bars(dataFrame,selfBARSDict,acceptance)
 
+This is a function which will give a BARSDict for a given feature-target pair. The main purpose of this function is to wrap up all of the tasks associated with making a BARSDict into a single function.
 
+```
+function bars(dataFrame,selfBARSDict,acceptance)
+
+    dataDict = makeDataDict(dataFrame)
+
+    BARSDict = makeBARSDict(dataDict)
+
+    BARSDict = calcBARS(BARSDict,selfBARSDict, acceptance)
+
+    return BARSDict
+
+end
+```
 
 #pBARS.jl Functions
