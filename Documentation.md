@@ -54,7 +54,7 @@ dataDict = Dict(:targets => targets,
                 :testtargets => testTargets)
 ```
 
-As a reminder here is a table describing what dataDict contains
+As a reminder here is a table describing what **dataDict** contains
 
 |    Key Name   |                          Description                          |
 |---------------|---------------------------------------------------------------|
@@ -208,7 +208,7 @@ BARSDict = Dict(:R² => R²,
                 :treesplits => splits,
                 :data => dataDict)
 ```
-*BARSDict*
+So, here's **BARSDict** 
 
 |    Key Name       |                          Description                      |
 |-------------------|-----------------------------------------------------------|
@@ -276,6 +276,19 @@ selfBARSDict[:selfBARS] = BARS
 
 ```
 
+Here's selfBARSDict
+
+|    Key Name       |                          Description                      |
+|-------------------|-----------------------------------------------------------|
+| :smartMAE         | mean absolute error of the smart (tree) model             |
+| :naiveMAE         | mean absolute error of the naive model                    |
+| :naivepredictions | an array only containing the median of the targets        |   
+| :smartpredictions | an array containing the values predicted by the tree model|
+| :treesplits       | array containing the values where the tree splits are     |
+| :dataDict         | dictionary containing all the info of `dataDict`          |
+| :selfBARS         | self Basic Aker Relational Score                          |
+| :r₀               | ratio of smart to naive MAE of a feature with itself      |
+
 ## calcBARS(BARSDict, selfBARSDict, acceptance)
 
 Most of the code here is the same as `calcSelfBARS()`, but there are some differences. Instead of just assigning BARS a value of $0$ or $1$, here we're actually plugging in for $r$ (the ratio of smartMAE to naiveMAE) into 
@@ -314,7 +327,7 @@ function calcBARS(BARSDict,selfBARSDict, acceptance)
     return BARSDict
 end
 ```
-BARSDict will now have a few new keys
+Now this is the altered **BARSDict** with a few new keys...
 
 |    Key Name       |                          Description                      |
 |-------------------|-----------------------------------------------------------|
