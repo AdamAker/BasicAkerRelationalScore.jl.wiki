@@ -276,10 +276,45 @@ selfBARSDict[:selfBARS] = BARS
 
 ## calcBARS(BARSDict, selfBARSDict, acceptance)
 
-Most of the code here is the same as `calcSelfBARS()`, but there are some differences
+Most of the code here is the same as `calcSelfBARS()`, but there are some differences. Instead of just assigning BARS a value of $0$ or $1$, here we're actually plugging in for $r$ (the ratio of smartMAE to naiveMAE) into 
+
+$$BARS(r,r_0;\alpha)=exp.(-(r-r₀).^2/α^2)$$
 
 
+1. First we import data from both the BARSDict and selfBARSDict
+```
+function calcBARS(BARSDict,selfBARSDict, acceptance)
+
+    smartMAE = BARSDict[:smartMAE]
+    naiveMAE = BARSDict[:naiveMAE]
+    α=acceptance 
+    R² = BARSDict[:R²]
+    r = (smartMAE)/(naiveMAE)
+    r₀= selfBARSDict[:r₀]
+```
+
+2. We're adding in a safeguard condition that if $R^2<0$ or $R^2>1$, then there is some issue which warrants further investigation.
+
+``` 
+    if R² < 0 || R² > 1
+        BARS = 0
+    else
+        BARS = exp.(-(r-r₀).^2/α^2)
+    end
+```
+3. We store $BARS$, $r$, $r_{0}$, and $\alpha$ into BARSDict with the relevant keys. Finally we return BARSDict
+```
+    BARSDict[:BARS] = BARS
+    BARSDict[:r] = r
+    BARSDict[:r₀] = r₀
+    BARSDict[:α] = α
+
+    return BARSDict
+end
+```
 
 ## plotTREE(BARSDict)
 
 ## bars(dataFrame)
+
+#pBARS.jl Functions
