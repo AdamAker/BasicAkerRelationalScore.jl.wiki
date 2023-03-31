@@ -386,4 +386,4 @@ function bars(dataFrame,selfBARSDict,acceptance)
 end
 ```
 
-#pBARS.jl Functions
+# pBARS.jl Functions
