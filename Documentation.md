@@ -208,6 +208,8 @@ BARSDict = Dict(:R² => R²,
                 :treesplits => splits,
                 :data => dataDict)
 ```
+*BARSDict*
+
 |    Key Name       |                          Description                      |
 |-------------------|-----------------------------------------------------------|
 | :smartMAE         | mean absolute error of the smart (tree) model             |
@@ -312,9 +314,27 @@ function calcBARS(BARSDict,selfBARSDict, acceptance)
     return BARSDict
 end
 ```
+BARSDict will now have a few new keys
+
+|    Key Name       |                          Description                      |
+|-------------------|-----------------------------------------------------------|
+| :smartMAE         | mean absolute error of the smart (tree) model             |
+| :naiveMAE         | mean absolute error of the naive model                    |
+| :naivepredictions | an array only containing the median of the targets        |   
+| :smartpredictions | an array containing the values predicted by the tree model|
+| :treesplits       | array containing the values where the tree splits are     |
+| :dataDict         | dictionary containing all the info of `dataDict`          |
+| :BARS             | Basic Aker Relational Score                               |
+| :r                | ratio of smart to naive Mean Absolute Error (MAE)         |
+| :r₀               | ratio of smart to naive MAE of a feature with itself      |
+| :α                | the acceptance                                            |
 
 ## plotTREE(BARSDict)
 
-## bars(dataFrame)
+## rawBARS(dataFrame, acceptance)
+
+## bars(dataFrame,selfBARSDict,acceptance)
+
+
 
 #pBARS.jl Functions
